@@ -1,9 +1,75 @@
-<!-- ============================================================
-  Replace these blocks in your portfolio HTML. <style> and <script> are unchanged.
-  Block 1: HERO  |  Block 2: ABOUT  |  Block 3: APPS  |  Block 4: EXPERIENCE
-============================================================ -->
-
-<!-- ===== BLOCK 1: HERO (replace the whole <section class="hero"> ) ===== -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chukwuezuwom Gideon Moses — Flutter Developer</title>
+<meta name="description" content="Flutter Developer with 3 years of experience and 10+ apps shipped to the App Store and Google Play. Clean Architecture, BLoC/Riverpod, Firebase, offline-first apps, and payment integrations.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0a0a0a;--white:#f5f2ed;--accent:#e8ff47;--gray:#9a9a9a;--card:#141414;--border:#262626}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'DM Mono',monospace;overflow-x:hidden;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:22px 48px;z-index:100;border-bottom:1px solid transparent;transition:.3s}
+nav.scrolled{background:rgba(10,10,10,.92);border-color:var(--border);backdrop-filter:blur(12px)}
+.nav-logo{font-family:Syne,sans-serif;font-weight:800;font-size:18px;text-decoration:none}.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:12px;color:var(--gray);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}.nav-links a:hover{color:var(--accent)}
+section{padding:120px 48px;border-top:1px solid var(--border)}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 48px 80px;position:relative;overflow:hidden;border-top:0}
+.hero-bg-number{position:absolute;top:50%;right:-20px;transform:translateY(-50%);font-family:Syne,sans-serif;font-size:clamp(200px,35vw,500px);font-weight:800;color:transparent;-webkit-text-stroke:1px #222;line-height:1;pointer-events:none;user-select:none}
+.hero-tag{display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:24px;position:relative}
+.hero-tag:before{content:'';width:32px;height:1px;background:var(--accent)}
+.hero-name{font-family:Syne,sans-serif;font-size:clamp(40px,8vw,104px);font-weight:800;line-height:1;letter-spacing:-2px;margin-bottom:40px;position:relative}
+em{font-style:italic;font-family:'Instrument Serif',serif;color:var(--accent);font-weight:400}
+.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;position:relative}
+.hero-desc{max-width:420px;font-size:14px;line-height:1.8;color:var(--gray)}.hero-desc strong,.about-text strong{color:var(--white);font-weight:500}
+.hero-links{display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.hero-links a{font-size:12px;color:var(--gray);text-decoration:none;letter-spacing:.08em;transition:color .2s}.hero-links a:hover{color:var(--accent)}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gray)}
+.scroll-line{width:1px;height:40px;background:linear-gradient(var(--accent),transparent)}
+.section-label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:48px;display:flex;align-items:center;gap:16px}
+.section-label:after{content:'';width:60px;height:1px;background:var(--accent)}
+.section-title{font-family:Syne,sans-serif;font-size:clamp(34px,5vw,68px);font-weight:800;line-height:1.02;letter-spacing:-2px;margin-bottom:56px}
+.about-grid,.contact-inner{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.about-text,.contact-text{font-size:14px;line-height:2;color:#aaa}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.stat-box,.app-card,.skill-group,.exp-item,.contact-link{background:var(--card);border:1px solid var(--border);transition:border-color .3s,background .3s}
+.stat-box{padding:32px 24px}.stat-box:hover,.app-card:hover,.exp-item:hover{border-color:var(--accent)}
+.stat-num{font-family:Syne,sans-serif;font-size:48px;font-weight:800;color:var(--accent);line-height:1;margin-bottom:8px}
+.stat-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray)}
+.apps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.app-card{padding:36px 30px;display:flex;flex-direction:column}
+.app-num{font-family:Syne,sans-serif;font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.15em;margin-bottom:20px}
+.app-icon{width:52px;height:52px;border-radius:14px;background:#1e1e1e;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:18px}
+.app-name{font-family:Syne,sans-serif;font-size:22px;font-weight:700;margin-bottom:8px;letter-spacing:-.5px}
+.app-desc{font-size:13px;line-height:1.8;color:var(--gray);margin-bottom:22px;flex:1}
+.app-tags,.app-links,.skill-list{display:flex;flex-wrap:wrap;gap:6px}.app-tags{margin-bottom:24px}.app-links{gap:10px}
+.tag{font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--border);color:var(--gray);border-radius:2px}
+.store-btn{display:inline-flex;gap:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border:1px solid #333;color:var(--gray);text-decoration:none;border-radius:2px;transition:.2s}
+a.store-btn:hover{border-color:var(--accent);color:var(--accent)}
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px}
+.skill-group{padding:32px}.skill-group-title{font-family:Syne,sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.skill-list{gap:8px}.skill-pill{font-size:12px;padding:6px 12px;background:#1e1e1e;border:1px solid var(--border);color:#ccc;border-radius:2px}
+.exp-list{display:flex;flex-direction:column;gap:2px}
+.exp-item{padding:32px 36px;display:grid;grid-template-columns:190px 1fr auto;gap:36px;align-items:start}
+.exp-date{font-size:11px;letter-spacing:.08em;color:var(--gray);padding-top:4px}
+.exp-role{font-family:Syne,sans-serif;font-size:18px;font-weight:700;margin-bottom:6px}
+.exp-company{font-size:12px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.exp-desc{font-size:13px;line-height:1.8;color:var(--gray)}
+.exp-type{font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--border);color:var(--gray);white-space:nowrap}
+.contact-links{display:flex;flex-direction:column;gap:2px}
+.contact-link{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;text-decoration:none;font-family:Syne,sans-serif;font-size:15px;font-weight:600}
+.contact-link:hover,.contact-link.cv{background:var(--accent);color:var(--black);border-color:var(--accent)}
+footer{padding:36px 48px;border-top:1px solid var(--border);display:flex;justify-content:space-between;font-size:11px;color:var(--gray);letter-spacing:.08em}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s,transform .7s}.reveal.visible,.no-js .reveal{opacity:1;transform:none}
+@media(max-width:900px){.apps-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){nav{padding:18px 24px}.nav-links{display:none}section{padding:80px 24px}.hero{padding:0 24px 80px;min-height:92vh}.hero-bg-number{font-size:170px}
+.hero-bottom{flex-direction:column;align-items:flex-start}.hero-links{align-items:flex-start;flex-direction:row;flex-wrap:wrap;gap:20px}
+.about-grid,.contact-inner,.apps-grid,.skills-grid{grid-template-columns:1fr;gap:40px}.apps-grid,.skills-grid{gap:2px}
+.exp-item{grid-template-columns:1fr;gap:10px;padding:26px 22px}footer{flex-direction:column;gap:10px;text-align:center}}
+</style></head><body>
+<nav id="nav"><a href="#home" class="nav-logo">GM<span>.</span></a><ul class="nav-links">
+<li><a href="#about">About</a></li><li><a href="#apps">Work</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul></nav>
 <section class="hero" id="home">
   <div class="hero-bg-number">3</div>
   <div class="hero-tag">Available for work · Flutter Developer</div>
@@ -18,13 +84,11 @@
     <div class="hero-links">
       <a href="https://github.com/Mosesgideon" target="_blank">GitHub</a>
       <a href="https://www.linkedin.com/in/chukwuezuwom-gideon-a35a5a258" target="_blank">LinkedIn</a>
-      <a href="Gideon_Moses_CV.pdf" download="Gideon_Moses_CV.pdf" style="color:var(--accent);border:1px solid var(--accent);padding:6px 14px;border-radius:2px;font-size:12px;letter-spacing:0.08em;text-decoration:none;display:flex;align-items:center;gap:6px;transition:all 0.2s;" onmouseover="this.style.background='rgba(232,255,71,0.1)'" onmouseout="this.style.background='transparent'">↓ Download CV</a>
+      <a class="cv-btn" href="Gideon_Moses_CV.pdf" download="Gideon_Moses_CV.pdf" style="color:var(--accent);border:1px solid var(--accent);padding:6px 14px;border-radius:2px;font-size:12px;letter-spacing:0.08em;text-decoration:none;display:flex;align-items:center;gap:6px;transition:all 0.2s;" onmouseover="this.style.background='rgba(232,255,71,0.1)'" onmouseout="this.style.background='transparent'">↓ Download CV</a>
     </div>
   </div>
   <div class="scroll-hint"><div class="scroll-line"></div>Scroll</div>
 </section>
-
-<!-- ===== BLOCK 2: ABOUT ===== -->
 <section id="about">
   <div class="section-label">01 — About</div>
   <div class="about-grid reveal">
@@ -44,8 +108,7 @@
     </div>
   </div>
 </section>
-
-<!-- ===== BLOCK 3: APPS (replace the whole .apps-grid div; keep the section label and title) ===== -->
+<section id="apps"><div class="section-label">02 — Work</div><h2 class="section-title reveal">Things I've <em>built.</em></h2>
 <div class="apps-grid">
 
   <div class="app-card reveal">
@@ -129,9 +192,9 @@
     <div class="app-links"><span class="store-btn" style="opacity:0.5; cursor:default;">🔒 Company App</span></div>
   </div>
 
-</div>
-
-<!-- ===== BLOCK 4: EXPERIENCE (replace the whole .exp-list div; keep the section label and title) ===== -->
+</div></section>
+<section id="skills"><div class="section-label">03 — Skills</div><h2 class="section-title reveal">The <em>stack.</em></h2><div class="skills-grid reveal"><div class="skill-group"><div class="skill-group-title">Mobile</div><div class="skill-list"><span class="skill-pill">Flutter</span><span class="skill-pill">Dart</span><span class="skill-pill">BLoC</span><span class="skill-pill">Riverpod</span><span class="skill-pill">Provider</span><span class="skill-pill">Clean Architecture</span><span class="skill-pill">Offline-First</span><span class="skill-pill">Google Maps</span><span class="skill-pill">iOS &amp; Android Deployment</span></div></div><div class="skill-group"><div class="skill-group-title">Backend & Full-Stack</div><div class="skill-list"><span class="skill-pill">Firebase Auth</span><span class="skill-pill">Firestore</span><span class="skill-pill">Cloud Functions</span><span class="skill-pill">Storage</span><span class="skill-pill">FCM</span><span class="skill-pill">Crashlytics</span><span class="skill-pill">REST APIs</span><span class="skill-pill">Django REST</span><span class="skill-pill">Hive</span><span class="skill-pill">WebSockets</span><span class="skill-pill">Secure Local Storage</span></div></div><div class="skill-group"><div class="skill-group-title">Payments</div><div class="skill-list"><span class="skill-pill">Paystack</span><span class="skill-pill">Flutterwave</span><span class="skill-pill">Stripe</span><span class="skill-pill">Payment Webhooks</span><span class="skill-pill">Crypto Checkout</span></div></div><div class="skill-group"><div class="skill-group-title">DevOps & Tooling</div><div class="skill-list"><span class="skill-pill">Codemagic</span><span class="skill-pill">GitHub Actions</span><span class="skill-pill">CI/CD</span><span class="skill-pill">App Store Connect</span><span class="skill-pill">Google Play Console</span><span class="skill-pill">Git</span></div></div><div class="skill-group"><div class="skill-group-title">Practices</div><div class="skill-list"><span class="skill-pill">SOLID</span><span class="skill-pill">TDD</span><span class="skill-pill">Unit Testing</span><span class="skill-pill">Widget Testing</span><span class="skill-pill">Integration Testing</span><span class="skill-pill">Crash Diagnostics</span><span class="skill-pill">Performance Profiling</span><span class="skill-pill">Agile</span></div></div></div></section>
+<section id="experience"><div class="section-label">04 — Experience</div><h2 class="section-title reveal">Where I've <em>worked.</em></h2>
 <div class="exp-list">
   <div class="exp-item reveal">
     <div class="exp-date">2026 – Present</div>
@@ -181,10 +244,19 @@
     <p class="exp-desc">Owned ongoing maintenance and updates that kept live production apps stable, and engineered Dap Game, a real-money competitive mobile game with clean, testable Dart code and third-party payment integrations.</p></div>
     <div class="exp-type">Onsite</div>
   </div>
-</div>
-
-<!-- ===== SMALL FIND-AND-REPLACE ELSEWHERE IN THE FILE ===== -->
-<!-- <title> and <meta name="description">: "Senior Flutter Developer" -> "Flutter Developer", "5+ years" -> "3 years" -->
-<!-- Footer: "Senior Flutter Developer · Available for Work" -> "Flutter Developer · Available for Work" -->
-<!-- Contact text: "Open to Senior Flutter Developer roles" -> "Open to Flutter Developer roles" -->
-<!-- Skills: no change needed -->
+</div></section>
+<section id="contact"><div class="section-label">05 — Contact</div><div class="contact-inner reveal"><div>
+<h2 class="section-title">Let's <em>build</em> something.</h2>
+<p class="contact-text">Open to Flutter Developer roles, contracts, and freelance projects. Remote, available immediately. Drop me a line.</p></div>
+<div class="contact-links">
+<a class="contact-link" href="https://www.linkedin.com/in/chukwuezuwom-gideon-a35a5a258" target="_blank">LinkedIn <span>↗</span></a>
+<a class="contact-link" href="https://github.com/Mosesgideon" target="_blank">GitHub <span>↗</span></a>
+<a class="contact-link" href="mailto:mosesgideon072@gmail.com">mosesgideon072@gmail.com <span>✉</span></a>
+<a class="contact-link cv" href="Gideon_Moses_CV.pdf" download>Download CV <span>↓</span></a></div></div></section>
+<footer><span>© 2026 Chukwuezuwom Gideon Moses</span><span>Flutter Developer · Available for Work</span></footer>
+<script>
+const n=document.getElementById('nav');addEventListener('scroll',()=>n.classList.toggle('scrolled',scrollY>60));
+const r=document.querySelectorAll('.reveal');
+if(!('IntersectionObserver' in window)){r.forEach(e=>e.classList.add('visible'))}else{
+const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');o.unobserve(e.target)}}),{threshold:.08});r.forEach(e=>o.observe(e));}
+</script></body></html>
